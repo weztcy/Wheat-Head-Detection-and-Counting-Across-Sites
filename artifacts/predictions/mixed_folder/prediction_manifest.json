@@ -1,0 +1,57 @@
+{
+  "status": "ok",
+  "exit_code": 0,
+  "input": "outputs/artifacts/predictions/_mixed_test_input",
+  "mode": "whole_image",
+  "score_threshold": 0.7,
+  "total_files": 4,
+  "ok_files": 2,
+  "error_files": 2,
+  "summary_csv": "outputs/artifacts/predictions/mixed_folder/summary.csv",
+  "results": [
+    {
+      "input_file": "outputs/artifacts/predictions/_mixed_test_input/corrupt.png",
+      "status": "error_corrupt_image",
+      "error": "cannot identify image file 'outputs\\\\artifacts\\\\predictions\\\\_mixed_test_input\\\\corrupt.png'",
+      "site": "unknown",
+      "qualitative_only": true,
+      "count": "",
+      "latency_ms": "",
+      "json_output": "",
+      "overlay_output": ""
+    },
+    {
+      "input_file": "outputs/artifacts/predictions/_mixed_test_input/sub_a/same_name.png",
+      "status": "ok",
+      "error": "",
+      "site": "unknown",
+      "qualitative_only": true,
+      "count": 35,
+      "latency_ms": 2592.9,
+      "json_output": "outputs/artifacts/predictions/mixed_folder/json/0001_sub_a__same_name.json",
+      "overlay_output": "outputs/artifacts/predictions/mixed_folder/overlays/0001_sub_a__same_name_overlay.png"
+    },
+    {
+      "input_file": "outputs/artifacts/predictions/_mixed_test_input/sub_b/same_name.png",
+      "status": "ok",
+      "error": "",
+      "site": "unknown",
+      "qualitative_only": true,
+      "count": 27,
+      "latency_ms": 2946.5,
+      "json_output": "outputs/artifacts/predictions/mixed_folder/json/0002_sub_b__same_name.json",
+      "overlay_output": "outputs/artifacts/predictions/mixed_folder/overlays/0002_sub_b__same_name_overlay.png"
+    },
+    {
+      "input_file": "outputs/artifacts/predictions/_mixed_test_input/unsupported.txt",
+      "status": "error_unsupported_format",
+      "error": "Unsupported file extension: .txt",
+      "site": "unknown",
+      "qualitative_only": true,
+      "count": "",
+      "latency_ms": "",
+      "json_output": "",
+      "overlay_output": ""
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "field_examples": [
+    {
+      "label": "Dense Canopy Success",
+      "unique_id": "rres_1/1370b7d2-0f0c-4009-b00b-cb4f296db052.png",
+      "site": "rres_1",
+      "gt_count": 45,
+      "whole_pred_count": 41,
+      "whole_error": -4,
+      "tiled_pred_count": 45,
+      "tiled_error": 0
+    },
+    {
+      "label": "Cross-Site (usask_1) Sample",
+      "unique_id": "usask_1/13dab944-fe23-4101-8bee-e4278a7e9f81.png",
+      "site": "usask_1",
+      "gt_count": 20,
+      "whole_pred_count": 20,
+      "whole_error": 0,
+      "tiled_pred_count": 25,
+      "tiled_error": 5
+    },
+    {
+      "label": "Tiled Over-Count / Split-Box Case",
+      "unique_id": "usask_1/2bd09033-5360-45bf-958c-fc33f08e6980.png",
+      "site": "usask_1",
+      "gt_count": 28,
+      "whole_pred_count": 31,
+      "whole_error": 3,
+      "tiled_pred_count": 46,
+      "tiled_error": 18
+    },
+    {
+      "label": "Whole-Image Under-Count / Missed Heads",
+      "unique_id": "rres_1/2888c041-47a0-431b-8e25-fc2ffeb522b8.png",
+      "site": "rres_1",
+      "gt_count": 53,
+      "whole_pred_count": 34,
+      "whole_error": -19,
+      "tiled_pred_count": 14,
+      "tiled_error": -39
+    }
+  ]
+}

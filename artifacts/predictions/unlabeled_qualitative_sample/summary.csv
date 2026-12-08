@@ -1,0 +1,2 @@
+input_file,status,error,site,qualitative_only,count,latency_ms,json_output,overlay_output
+dataset/raw/global-wheat-codalab-official/uq_1/02c35db8-48f7-47b5-a308-f5f052d1829d.png,ok,,uq_1,True,1,2617.49,outputs/artifacts/predictions/unlabeled_qualitative_sample/json/0000_02c35db8-48f7-47b5-a308-f5f052d1829d.json,outputs/artifacts/predictions/unlabeled_qualitative_sample/overlays/0000_02c35db8-48f7-47b5-a308-f5f052d1829d_overlay.png

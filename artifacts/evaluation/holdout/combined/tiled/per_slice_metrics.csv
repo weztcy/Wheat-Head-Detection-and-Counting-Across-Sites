@@ -1,0 +1,7 @@
+slice_type,slice_name,support,gt_total,pred_total,mae,rmse,bias,baseline_median_value,baseline_median_mae,baseline_median_rmse,baseline_median_bias,map_50_95_full,ap_50_full,map_50_95_op,ap_50_op,mean_latency_ms
+overall,combined,632,25195,24774,5.7453,7.9499,-0.6661,45.0,11.7579,14.1366,5.1345,0.3615,0.7729,0.341,0.717,70.15
+density_bin,low,240,6331,6648,5.1875,6.908,1.3208,45.0,18.6208,19.6177,18.6208,N/A,N/A,N/A,N/A,72.81
+density_bin,medium,304,13529,13042,6.2072,8.6468,-1.602,45.0,5.2204,6.0554,0.4967,N/A,N/A,N/A,N/A,69.24
+density_bin,high,88,5335,5084,5.6705,8.0911,-2.8523,45.0,15.625,16.0924,-15.625,N/A,N/A,N/A,N/A,66.05
+site,rres_1,432,19210,18224,6.5648,9.0075,-2.2824,45.0,10.0139,12.001,0.5324,N/A,N/A,N/A,N/A,66.53
+site,usask_1,200,5985,6550,3.975,4.9462,2.825,45.0,15.525,17.9001,15.075,N/A,N/A,N/A,N/A,77.97

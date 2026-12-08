@@ -1,0 +1,15 @@
+{
+  "input_file": "dataset/raw/global-wheat-codalab-official/arvalis_3/acd5b676-7004-48cd-ac12-2390ca942afc.png",
+  "image_width": 1024,
+  "image_height": 1024,
+  "site": "arvalis_3",
+  "qualitative_only": false,
+  "mode": "whole_image",
+  "score_threshold": 0.7,
+  "nms_iou": 0.5,
+  "count": 0,
+  "boxes_xyxy": [],
+  "boxes_coco": [],
+  "scores": [],
+  "latency_ms": 2696.43
+}

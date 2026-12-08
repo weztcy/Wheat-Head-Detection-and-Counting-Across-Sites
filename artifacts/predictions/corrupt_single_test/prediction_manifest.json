@@ -1,0 +1,24 @@
+{
+  "status": "error",
+  "exit_code": 1,
+  "input": "outputs/artifacts/predictions/_mixed_test_input/corrupt.png",
+  "mode": "whole_image",
+  "score_threshold": 0.7,
+  "total_files": 1,
+  "ok_files": 0,
+  "error_files": 1,
+  "summary_csv": "outputs/artifacts/predictions/corrupt_single_test/summary.csv",
+  "results": [
+    {
+      "input_file": "outputs/artifacts/predictions/_mixed_test_input/corrupt.png",
+      "status": "error_corrupt_image",
+      "error": "cannot identify image file 'outputs\\\\artifacts\\\\predictions\\\\_mixed_test_input\\\\corrupt.png'",
+      "site": "unknown",
+      "qualitative_only": true,
+      "count": "",
+      "latency_ms": "",
+      "json_output": "",
+      "overlay_output": ""
+    }
+  ]
+}

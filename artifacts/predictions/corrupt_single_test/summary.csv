@@ -1,0 +1,2 @@
+input_file,status,error,site,qualitative_only,count,latency_ms,json_output,overlay_output
+outputs/artifacts/predictions/_mixed_test_input/corrupt.png,error_corrupt_image,cannot identify image file 'outputs\\artifacts\\predictions\\_mixed_test_input\\corrupt.png',unknown,True,,,,

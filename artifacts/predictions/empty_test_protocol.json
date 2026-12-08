@@ -1,0 +1,112 @@
+{
+  "project_name": "Wheat Head Detection and Counting Across Sites",
+  "seed": 42,
+  "splits_csv_path": "outputs/artifacts/data/splits.csv",
+  "splits_csv_sha256": "ba2a780f65c10d0d5adbac82e728973f155c9d5902b00d36c6c096dd50c902d3",
+  "run_id": "baseline-01",
+  "experiment": "baseline",
+  "arch": "fasterrcnn_resnet50_fpn_v2",
+  "weights_source": "TorchVision official pretrained weights (COCO train2017)",
+  "checkpoint_path": "outputs/artifacts/runs/baseline-01/best_checkpoint.pt",
+  "checkpoint_sha256": "3621842e2f99e880ac292e45b393010da05e0382816598617f799fd559777bb8",
+  "validation_split": "inrae_1",
+  "holdout_splits": [
+    "rres_1",
+    "usask_1",
+    "combined"
+  ],
+  "evaluator": {
+    "evaluator": "pycocotools.COCOeval",
+    "iou_type": "bbox",
+    "max_dets": [
+      1,
+      10,
+      250
+    ],
+    "selection_criteria": {
+      "primary_metric": "mae",
+      "primary_goal": "min",
+      "tie_breakers": [
+        {
+          "metric": "map_50_95",
+          "goal": "max"
+        },
+        {
+          "metric": "latency_ms_per_image",
+          "goal": "min"
+        }
+      ]
+    },
+    "density_quantiles": [
+      0.333333,
+      0.666667
+    ]
+  },
+  "preprocessing": {
+    "input_size": 1024,
+    "resize_method": "letterbox_longest_side_and_pad",
+    "pad_value": 0,
+    "normalize_mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "normalize_std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "train_augmentations": {
+      "horizontal_flip_prob": 0.5,
+      "vertical_flip_prob": 0.5,
+      "color_jitter": {
+        "brightness": 0.15,
+        "contrast": 0.15,
+        "saturation": 0.15,
+        "hue": 0.03
+      }
+    }
+  },
+  "train_median_count": 45.0,
+  "density_bins": {
+    "quantiles": [
+      0.333333,
+      0.666667
+    ],
+    "low_max_inclusive": 34.0,
+    "medium_max_inclusive": 55.0,
+    "labels": {
+      "low": "<= 34.0",
+      "medium": "(34.0, 55.0]",
+      "high": "> 55.0"
+    }
+  },
+  "recommended_mode": "whole_image",
+  "comparators": {
+    "whole_image": {
+      "mode": "whole_image",
+      "input_size": 1024,
+      "pad_value": 0,
+      "pre_score_thresh": 0.05,
+      "nms_iou": 0.5,
+      "score_threshold": 0.99999,
+      "validation_mae": 1.233,
+      "validation_map_50_95": 0.4646,
+      "validation_ap_50": 0.9511,
+      "validation_latency_ms": 32.82
+    },
+    "tiled": {
+      "mode": "tiled",
+      "tile_size": 640,
+      "overlap_ratio": 0.2,
+      "pad_value": 0,
+      "tile_pre_nms_score_thresh": 0.1,
+      "nms_iou": 0.4,
+      "score_threshold": 0.99999,
+      "validation_mae": 5.5511,
+      "validation_map_50_95": 0.2521,
+      "validation_ap_50": 0.6699,
+      "validation_latency_ms": 78.16
+    }
+  }
+}

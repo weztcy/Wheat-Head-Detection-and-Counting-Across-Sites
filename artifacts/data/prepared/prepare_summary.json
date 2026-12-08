@@ -1,0 +1,68 @@
+{
+  "seed": 42,
+  "splits_csv_path": "outputs/artifacts/data/splits.csv",
+  "splits_csv_sha256": "ba2a780f65c10d0d5adbac82e728973f155c9d5902b00d36c6c096dd50c902d3",
+  "grouping_criteria": "Union-Find connected components over exact file SHA-256 and perceptual hash Hamming distance <= 6; holdout groups locked.",
+  "cross_split_exclusions": [],
+  "split_counts": {
+    "train": {
+      "images": 2614,
+      "positive_images": 2568,
+      "validated_negative_images": 46,
+      "valid_boxes": 116582
+    },
+    "validation": {
+      "images": 176,
+      "positive_images": 176,
+      "validated_negative_images": 0,
+      "valid_boxes": 3634
+    },
+    "holdout": {
+      "images": 632,
+      "positive_images": 632,
+      "validated_negative_images": 0,
+      "valid_boxes": 25195,
+      "by_site": {
+        "rres_1": {
+          "images": 432,
+          "valid_boxes": 19210
+        },
+        "usask_1": {
+          "images": 200,
+          "valid_boxes": 5985
+        }
+      }
+    },
+    "unlabeled": {
+      "images": 1276
+    }
+  },
+  "train_median_count": 45.0,
+  "density_bins": {
+    "quantiles": [
+      0.333333,
+      0.666667
+    ],
+    "low_max_inclusive": 34.0,
+    "medium_max_inclusive": 55.0,
+    "labels": {
+      "low": "<= 34.0",
+      "medium": "(34.0, 55.0]",
+      "high": "> 55.0"
+    }
+  },
+  "integrity_checks": {
+    "repeated_raw_image_id_count": 0,
+    "prepared_id1_distinct_unique_ids": [
+      "arvalis_1/00ac89bb-a4e6-444a-92e5-4ec5243de209.png",
+      "inrae_1/004066a1-824d-4459-bb05-abaa09224bd6.png",
+      "rres_1/00256898-dfb4-4e77-a205-938da0ce1821.png"
+    ],
+    "id_reconciliation_passed": true,
+    "coord_roundtrip_samples": {
+      "edge": "arvalis_1/00ac89bb-a4e6-444a-92e5-4ec5243de209.png",
+      "dense": "ethz_1/b0b87995-98b0-4349-9b43-86f86335e58c.png",
+      "negative": "arvalis_3/0251a0e2-d3db-46a5-8cd1-ff69ab860116.png"
+    }
+  }
+}

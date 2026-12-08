@@ -1,0 +1,5 @@
+input_file,status,error,site,qualitative_only,count,latency_ms,json_output,overlay_output
+outputs/artifacts/predictions/_mixed_test_input/corrupt.png,error_corrupt_image,cannot identify image file 'outputs\\artifacts\\predictions\\_mixed_test_input\\corrupt.png',unknown,True,,,,
+outputs/artifacts/predictions/_mixed_test_input/sub_a/same_name.png,ok,,unknown,True,35,2592.9,outputs/artifacts/predictions/mixed_folder/json/0001_sub_a__same_name.json,outputs/artifacts/predictions/mixed_folder/overlays/0001_sub_a__same_name_overlay.png
+outputs/artifacts/predictions/_mixed_test_input/sub_b/same_name.png,ok,,unknown,True,27,2946.5,outputs/artifacts/predictions/mixed_folder/json/0002_sub_b__same_name.json,outputs/artifacts/predictions/mixed_folder/overlays/0002_sub_b__same_name_overlay.png
+outputs/artifacts/predictions/_mixed_test_input/unsupported.txt,error_unsupported_format,Unsupported file extension: .txt,unknown,True,,,,

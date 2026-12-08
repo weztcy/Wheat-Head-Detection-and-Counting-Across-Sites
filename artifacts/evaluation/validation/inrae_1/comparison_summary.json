@@ -1,0 +1,26 @@
+{
+  "recommended_mode": "whole_image",
+  "whole_image_best": {
+    "mode": "whole_image",
+    "nms_iou": 0.5,
+    "score_threshold": 0.7,
+    "mae": 1.233,
+    "rmse": 1.7006,
+    "bias": 0.3125,
+    "map_50_95": 0.4646,
+    "ap_50": 0.9511,
+    "mean_latency_ms": 32.82
+  },
+  "tiled_best": {
+    "mode": "tiled",
+    "nms_iou": 0.4,
+    "score_threshold": 0.7,
+    "mae": 5.5511,
+    "rmse": 6.8594,
+    "bias": 2.8807,
+    "map_50_95": 0.2521,
+    "ap_50": 0.6699,
+    "mean_latency_ms": 78.16
+  },
+  "protocol_path": "outputs/artifacts/evaluation/protocol.json"
+}

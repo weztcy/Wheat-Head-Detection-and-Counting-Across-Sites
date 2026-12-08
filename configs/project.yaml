@@ -1,0 +1,124 @@
+project:
+  name: "Wheat Head Detection and Counting Across Sites"
+  seed: 42
+  class_name: "wheat_head"
+  num_classes: 2  # 0: __background__, 1: wheat_head
+
+paths:
+  raw_coco_dir: "dataset/raw/global-wheat-codalab-official"
+  raw_yolo_labels_dir: "dataset/raw/GlobalWheat2020_labels/labels"
+  manifests_dir: "dataset/manifests"
+  artifacts_dir: "outputs/artifacts"
+  data_artifacts_dir: "outputs/artifacts/data"
+  prepared_dir: "outputs/artifacts/data/prepared"
+  runs_dir: "outputs/artifacts/runs"
+  evaluation_dir: "outputs/artifacts/evaluation"
+  predictions_dir: "outputs/artifacts/predictions"
+  visualizations_dir: "outputs/visualizations"
+  screenshots_dir: "outputs/screenshots"
+
+data:
+  sites:
+    train:
+      - "arvalis_1"
+      - "arvalis_2"
+      - "arvalis_3"
+      - "ethz_1"
+    validation:
+      - "inrae_1"
+    holdout:
+      - "rres_1"
+      - "usask_1"
+    unlabeled:
+      - "nau_1"
+      - "uq_1"
+      - "utokyo_1"
+      - "utokyo_2"
+  negative_policy: "include_as_validated_negative"
+  unlabeled_policy: "qualitative_inference_only"
+  bbox_validation:
+    expected_category: "wheat_head"
+    min_width: 1.0
+    min_height: 1.0
+    min_area: 1.0
+    clip_to_image: true
+  leakage:
+    check_sha256: true
+    check_phash: true
+    phash_max_distance: 6
+    lock_holdout: true
+  yolo_crosscheck_samples_per_site: 25
+
+preprocessing:
+  input_size: 1024
+  resize_method: "letterbox_longest_side_and_pad"
+  pad_value: 0
+  normalize_mean: [0.485, 0.456, 0.406]
+  normalize_std: [0.229, 0.224, 0.225]
+  train_augmentations:
+    horizontal_flip_prob: 0.5
+    vertical_flip_prob: 0.5
+    color_jitter:
+      brightness: 0.15
+      contrast: 0.15
+      saturation: 0.15
+      hue: 0.03
+
+experiments:
+  baseline:
+    arch: "fasterrcnn_resnet50_fpn_v2"
+    weights: "FasterRCNN_ResNet50_FPN_V2_Weights.DEFAULT"
+    weights_source: "TorchVision official pretrained weights (COCO train2017)"
+    min_size: 1024
+    max_size: 1024
+    box_detections_per_img: 250
+    box_score_thresh: 0.05
+    box_nms_thresh: 0.50
+    rpn_pre_nms_top_n_train: 2000
+    rpn_post_nms_top_n_train: 2000
+    rpn_pre_nms_top_n_test: 1500
+    rpn_post_nms_top_n_test: 1000
+    optimizer: "AdamW"
+    lr: 0.00015
+    weight_decay: 0.0001
+    scheduler: "CosineAnnealingLR"
+    warmup_epochs: 1
+    epochs: 10
+    batch_size: 4
+    num_workers: 2
+    amp: true
+    grad_clip_norm: 10.0
+    checkpoint_metric: "val_map_50_95"
+    early_stopping_patience: 4
+    smoke_test:
+      train_samples: 16
+      val_samples: 8
+      epochs: 1
+      batch_size: 4
+
+inference:
+  whole_image:
+    mode: "whole_image"
+    score_thresholds: [0.25, 0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70]
+    nms_iou_thresholds: [0.50]
+  tiled:
+    mode: "tiled"
+    tile_size: 640
+    overlap_ratio: 0.20
+    tile_pre_nms_score_thresh: 0.10
+    score_thresholds: [0.25, 0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70]
+    nms_iou_thresholds: [0.40, 0.45, 0.50]
+
+evaluation:
+  evaluator: "pycocotools.COCOeval"
+  iou_type: "bbox"
+  max_dets: [1, 10, 250]
+  selection_criteria:
+    primary_metric: "mae"
+    primary_goal: "min"
+    tie_breakers:
+      - metric: "map_50_95"
+        goal: "max"
+      - metric: "latency_ms_per_image"
+        goal: "min"
+  density_quantiles: [0.333333, 0.666667]

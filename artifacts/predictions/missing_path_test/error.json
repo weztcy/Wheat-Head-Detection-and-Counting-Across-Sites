@@ -1,0 +1,5 @@
+{
+  "status": "error",
+  "error": "Input path not found: dataset/raw/non_existent_sample.png",
+  "input": "dataset/raw/non_existent_sample.png"
+}

@@ -1,0 +1,31 @@
+{
+  "input_file": "dataset/raw/global-wheat-codalab-official/uq_1/02c35db8-48f7-47b5-a308-f5f052d1829d.png",
+  "image_width": 1024,
+  "image_height": 1024,
+  "site": "uq_1",
+  "qualitative_only": true,
+  "mode": "whole_image",
+  "score_threshold": 0.7,
+  "nms_iou": 0.5,
+  "count": 1,
+  "boxes_xyxy": [
+    [
+      550.23,
+      449.49,
+      625.59,
+      492.98
+    ]
+  ],
+  "boxes_coco": [
+    [
+      550.23,
+      449.49,
+      75.36,
+      43.49
+    ]
+  ],
+  "scores": [
+    0.94201
+  ],
+  "latency_ms": 2617.49
+}

@@ -1,0 +1,2 @@
+input_file,status,error,site,qualitative_only,count,latency_ms,json_output,overlay_output
+dataset/raw/global-wheat-codalab-official/arvalis_3/acd5b676-7004-48cd-ac12-2390ca942afc.png,ok,,arvalis_3,False,0,2696.43,outputs/artifacts/predictions/negative_image_test/json/0000_acd5b676-7004-48cd-ac12-2390ca942afc.json,outputs/artifacts/predictions/negative_image_test/overlays/0000_acd5b676-7004-48cd-ac12-2390ca942afc_overlay.png

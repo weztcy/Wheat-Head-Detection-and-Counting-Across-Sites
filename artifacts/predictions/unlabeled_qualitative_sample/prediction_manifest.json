@@ -1,0 +1,24 @@
+{
+  "status": "ok",
+  "exit_code": 0,
+  "input": "dataset/raw/global-wheat-codalab-official/uq_1/02c35db8-48f7-47b5-a308-f5f052d1829d.png",
+  "mode": "whole_image",
+  "score_threshold": 0.7,
+  "total_files": 1,
+  "ok_files": 1,
+  "error_files": 0,
+  "summary_csv": "outputs/artifacts/predictions/unlabeled_qualitative_sample/summary.csv",
+  "results": [
+    {
+      "input_file": "dataset/raw/global-wheat-codalab-official/uq_1/02c35db8-48f7-47b5-a308-f5f052d1829d.png",
+      "status": "ok",
+      "error": "",
+      "site": "uq_1",
+      "qualitative_only": true,
+      "count": 1,
+      "latency_ms": 2617.49,
+      "json_output": "outputs/artifacts/predictions/unlabeled_qualitative_sample/json/0000_02c35db8-48f7-47b5-a308-f5f052d1829d.json",
+      "overlay_output": "outputs/artifacts/predictions/unlabeled_qualitative_sample/overlays/0000_02c35db8-48f7-47b5-a308-f5f052d1829d_overlay.png"
+    }
+  ]
+}
